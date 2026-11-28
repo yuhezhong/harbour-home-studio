@@ -19,3 +19,17 @@ export function eketWalnutGrain(){
  }
  ctx.putImageData(img,0,0);const t=texture(c,1);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
+
+// Broad patina and varying polish stay visible at normal room viewing distances.
+export function vintageLeatherMaps(){
+ const size=256,diffuse=new Uint8Array(size*size*4),rough=new Uint8Array(size*size*4);let seed=452;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  seed=seed*16807%2147483647;const n=seed/2147483647;
+  const patch=(Math.sin(x*.037+Math.sin(y*.024)*1.7)+Math.sin(y*.051+x*.014))*.5;
+  const crease=Math.pow(Math.max(0,Math.sin(x*.21+Math.sin(y*.071)*2)),14);
+  const value=Math.round(224+patch*16-crease*18+(n-.5)*7),r=Math.round(174+patch*36+crease*30),i=(y*size+x)*4;
+  diffuse[i]=diffuse[i+1]=diffuse[i+2]=value;diffuse[i+3]=255;rough[i]=rough[i+1]=rough[i+2]=r;rough[i+3]=255;
+ }
+ function map(data,color=false){const t=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);if(color)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t;}
+ return{map:map(diffuse,true),roughnessMap:map(rough)};
+}

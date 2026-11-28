@@ -1,27 +1,29 @@
 import * as THREE from './vendor/three.module.js';
 
 function softBox(w,h,d,r,kind){
-  const geo=new THREE.BoxGeometry(w,h,d,48,20,36),p=geo.attributes.position;
+  const geo=new THREE.BoxGeometry(w,h,d,48,20,36),p=geo.attributes.position,colors=new Float32Array(p.count*3);
   const v=new THREE.Vector3(),q=new THREE.Vector3(),inner=new THREE.Vector3(w/2-r,h/2-r,d/2-r),low=inner.clone().negate();
   for(let i=0;i<p.count;i++){
     v.fromBufferAttribute(p,i);q.copy(v).clamp(low,inner);v.sub(q).normalize().multiplyScalar(r).add(q);
     const nx=v.x/(w/2),ny=v.y/(h/2),nz=v.z/(d/2);
     if(kind==='seat'&&ny>.35){
       const edge=Math.max(0,1-nx*nx),top=Math.max(0,(ny-.35)/.65);
-      const sag=.012*Math.exp(-nx*nx*3-nz*nz*2);
-      const sideCreases=.0021*Math.sin(v.z*91+Math.sin(v.z*29)*1.8+v.x*17)*Math.exp(-Math.pow((Math.abs(nx)-.82)/.16,2));
-      const frontCreases=.0018*Math.sin(v.x*57+Math.sin(v.x*23)*2.1+v.z*19)*Math.exp(-Math.pow((Math.abs(nz)-.84)/.13,2));
+      const sag=.022*Math.exp(-nx*nx*3-nz*nz*2);
+      const sideCreases=.0042*Math.sin(v.z*91+Math.sin(v.z*29)*1.8+v.x*17)*Math.exp(-Math.pow((Math.abs(nx)-.82)/.16,2));
+      const frontCreases=.0034*Math.sin(v.x*57+Math.sin(v.x*23)*2.1+v.z*19)*Math.exp(-Math.pow((Math.abs(nz)-.84)/.13,2));
       v.y+=(sideCreases+frontCreases-sag)*edge*top;
     }
     if(kind==='back'&&nz>.25){
       const face=Math.max(0,(nz-.25)/.75),volume=(1-nx*nx)*(1-ny*ny);
       const seam=.005*Math.exp(-Math.pow(v.x/.014,2))+.006*Math.exp(-Math.pow(v.y/.016,2));
-      const crease=.0024*Math.sin(v.x*71+Math.sin(v.x*19)*2+v.y*9)*Math.exp(-Math.pow((Math.abs(ny)-.78)/.18,2));
-      v.z+=(.025*volume-seam+crease)*face;
+      const crease=.004*Math.sin(v.x*71+Math.sin(v.x*19)*2+v.y*9)*Math.exp(-Math.pow((Math.abs(ny)-.78)/.18,2));
+      v.z+=(.035*volume-seam+crease)*face;
     }
     p.setXYZ(i,v.x,v.y,v.z);
+    const edge=Math.pow(Math.max(Math.abs(nx),kind==='seat'?Math.abs(nz):Math.abs(ny)),3),rub=.5+.5*Math.sin(nx*17+ny*9+nz*13),wear=Math.min(1,edge*.65+rub*.22);
+    colors.set([1+wear*1.15,1+wear*.64,1+wear*.28],i*3);
   }
-  geo.computeVertexNormals();return geo;
+  geo.setAttribute('color',new THREE.BufferAttribute(colors,3));geo.computeVertexNormals();return geo;
 }
 function mesh(parent,geometry,material,pos=[0,0,0]){const o=new THREE.Mesh(geometry,material);o.position.fromArray(pos);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
 function tube(parent,pts,r,material,closed=false){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),closed,'centripetal');return mesh(parent,new THREE.TubeGeometry(curve,Math.max(32,pts.length*4),r,6,closed),material);}
@@ -37,12 +39,13 @@ function mergeRigidParts(group,material){
 function piping(parent,w,d,y,z,r,material){const pts=[];for(let corner=0;corner<4;corner++){const cx=(corner===0||corner===3?1:-1)*(w/2-r),cz=(corner<2?1:-1)*(d/2-r);for(let i=0;i<=8;i++){const a=corner*Math.PI/2+i*Math.PI/16;pts.push([cx+Math.cos(a)*r,y,z+cz+Math.sin(a)*r]);}}return tube(parent,pts,.0026,material,true);}
 
 export function buildLeatherLounge(group,{leather,chrome,wood,seam}){
+  leather.vertexColors=true;leather.needsUpdate=true;group.userData.finish='vintage-black-leather';
   for(const x of[-.55,.55]){
     rod(group,[x,.018,-.44],[x,.30,-.44],.016,chrome);
     rod(group,[x,.018,.44],[x,.30,.44],.016,chrome);
     rod(group,[x,.25,-.445],[x,.25,.445],.014,chrome);
     rod(group,[x,.20,-.39],[x,.85,-.50],.012,chrome);
-    mesh(group,new THREE.BoxGeometry(.035,.10,.89),wood,[x,.34,0]);
+    mesh(group,new THREE.BoxGeometry(.041,.10,.89),wood,[x,.34,0]);
     for(const z of[-.41,.41]){const screw=mesh(group,new THREE.SphereGeometry(.008,10,6),chrome,[x+(x>0?.02:-.02),.34,z]);screw.scale.x=.25;}
   }
   for(const z of[-.425,.425])rod(group,[-.56,.25,z],[.56,.25,z],.014,chrome);

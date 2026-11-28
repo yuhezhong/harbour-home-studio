@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import {buildKyrre,KYRRE} from './kyrre.js';
-import {buildStorageBag,buildWoolRug} from './soft-furniture.js';
+import {buildStorageBag,buildWoolRug} from './soft-furniture.js?v=2';
 // User-supplied product screenshots. Metres, in width × depth × height order.
 const walnut='#51402d',cubePath='M13 6h38v36H13zM17 10h30v28H17z';
 export const ADDITIONAL_CATALOG={
