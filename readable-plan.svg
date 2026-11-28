@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 770" role="img" aria-labelledby="title desc">
+<title id="title">易读户型尺寸，单位米</title><desc id="desc">沿用原始户型方向，客厅在左、睡房在右。尺寸从毫米换算为米。</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#a6b5b0" stroke-width="2"/></pattern><style>text{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;fill:#294b40;font-size:17px;text-anchor:middle}.room{font-size:20px;font-weight:600}.small{font-size:14px;fill:#657d72}.dim{fill:none;stroke:#4e8675;stroke-width:1.3}.wall{fill:none;stroke:#42554e;stroke-width:12;stroke-linecap:square}.door{fill:none;stroke:#84998f;stroke-width:1.5}.blue{fill:#eff5f8}</style></defs>
+<rect width="620" height="770" fill="#fff"/>
+<!-- Drawing scale: 80 SVG units per metre. Same orientation as the first supplied plan. -->
+<path d="M110 80H298V176H476V502H110Z" fill="#f0f4ee"/>
+<rect x="304" y="176" width="172" height="108" class="blue"/><rect x="304" y="290" width="172" height="212" fill="#f4eee5"/>
+<path d="M110 502H281V637H110Z" fill="#e7f0ed"/><rect x="281" y="534" width="49" height="103" fill="url(#hatch)"/>
+<path class="wall" d="M110 80H162M238 80H310V176H476V502M110 80V502M304 176V290M304 352V502M310 290H315M375 290H476"/>
+<path d="M110 502H476" stroke="#7d9f9c" stroke-width="5"/>
+<path d="M110 508V637H281V508" fill="none" stroke="#7d9f9c" stroke-width="3"/>
+<path d="M281 534H330V637H281M206 508V637" fill="none" stroke="#91a59b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path class="door" d="M164 80A72 72 0 0 0 236 152V80M304 290H366A62 62 0 0 1 304 352"/>
+<path class="dim" d="M110 57H162M110 52V62M162 52V62"/><text x="136" y="40" class="small">门左侧 ≈0.650 m</text>
+<!-- Fixed kitchen run, schematic only; doorway spans estimated from the official vector plan; 700 is longitudinal, not leaf width. -->
+<rect x="250" y="80" width="48" height="204" rx="2" fill="#c7cdbd" stroke="#a7b3a0"/><rect x="238" y="80" width="10.4" height="8.4" fill="#b2bdab"/><rect x="248.4" y="80" width="49.6" height="63.84" fill="#b2bdab" stroke="#8c9d86"/><path d="M250 143.84H298" stroke="#a7b3a0"/><rect x="261" y="172" width="26" height="29" rx="2" fill="#e3e7df"/><rect x="260" y="241" width="28" height="29" fill="#9caba1"/>
+<text x="188" y="216" class="room">开放式厨房</text><text x="202" y="378" class="room">客 / 饭厅</text><text x="391" y="222" class="room">浴室</text><text x="391" y="249">2.150 × 1.350</text><text x="390" y="385" class="room">睡房</text><text x="390" y="414">2.150 × 2.650</text>
+<text x="157" y="563">露台</text><text x="157" y="586" class="small">1.195</text><text x="244" y="563" font-size="16">工作平台</text><text x="244" y="586" class="small">0.943</text>
+<text x="394" y="578" class="small">空调机平台</text><path d="M345 579H321" stroke="#819c8e"/>
+<rect x="116.4" y="498" width="86.8" height="12" fill="#9da79e" stroke="#687d70" stroke-width="1"/>
+<!-- Clear interior dimensions; window-step depth is photo-estimated 0.15m. -->
+<path class="dim" d="M110 453H298M110 446V460M298 446V460M66 80V502M60 80H73M60 502H73"/>
+<rect x="169" y="440" width="70" height="24" fill="#f0f4ee"/><text x="204" y="458">2.350 m</text><text x="43" y="291" transform="rotate(-90 43 291)">5.275 m · 入户侧至阳台内深</text>
+<path class="dim" d="M304 466H476M304 459V473M476 459V473M513 290V502M506 290H520M506 502H520"/><rect x="353" y="453" width="75" height="24" fill="#f4eee5"/><text x="390" y="471">2.150 m</text><text x="541" y="396" transform="rotate(-90 541 396)">2.650 m</text>
+<path class="dim" d="M110 668H281M110 660V676M281 660V676M83 510V637M77 510H89M77 637H89"/><text x="195" y="694">合计 2.138 m</text><text x="72" y="575" transform="rotate(-90 72 575)" class="small">1.5905 m</text>
+<text x="310" y="734" class="small">单位 m · 按原图换算 · 门窗及固定柜为示意</text>
+</svg>
