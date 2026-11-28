@@ -19,7 +19,7 @@ import {removePlaced} from './placed-actions.js';
 import {readLayoutDocument} from './layout-document.js?v=5';
 import {KITCHEN_HOB,buildKitchenHob} from './kitchen-hob.js';
 import {buildLampStand,buildNissedal,buildGreyCart} from './extra-furniture.js?v=3';
-import {ENTRY_DOOR,ENTRY_SIDE_RETURN,BALCONY_WINDOW,WINDOW_STEP,buildEntranceDoor,buildBalconyWindow} from './opening-fixtures.js?v=5';
+import {ENTRY_DOOR,ENTRY_SIDE_RETURN,BALCONY_WINDOW,WINDOW_STEP,buildEntranceDoor,buildBalconyWindow} from './opening-fixtures.js?v=6';
 import {installViewerTouch} from './viewer-touch.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { LAYOUT_REVISION, STARTING_ITEMS, startingLayoutMetrics, footprintDimensions, UNIT, planX, OUTDOOR, ENTRY_CABINET } from './layout.js?v=16';
@@ -147,7 +147,7 @@ function buildArchitecture(){clear(arch);clear(annotations);wallRects=[];fixedRe
  fixedRects.push({...AC_ENCLOSURE,angle:0,name:'冷气外机格栅箱'},{...ENTRY_SIDE_RETURN});
  wall(-.125,-.1,-.125,5.375,.25);wall(-.25,-.075,ENTRY_DOOR.left,-.075,.15);wall(ENTRY_DOOR.left+ENTRY_DOOR.openingWidth,-.075,2.65,-.075,.15);wall(2.5,0,2.5,1.2,.3);wall(2.425,1.15,4.825,1.15,.1,true);wall(4.7,1.2,4.7,2.55,.25,true,BATH_WINDOW);wall(4.7,2.55,4.7,5.375,.25);wall(2.3875,1.2,2.3875,2.625,.075,true);wall(2.425,2.5875,2.48,2.5875,.075,true);wall(3.23,2.5875,4.575,2.5875,.075,true);wall(2.3875,3.4,2.3875,5.375,.075);
  // Main entrance and bedroom door swing; bathroom uses a sliding door.
- doorArc(ENTRY_DOOR.left+(ENTRY_DOOR.openingWidth+ENTRY_DOOR.leafWidth)/2,0,ENTRY_DOOR.leafWidth,Math.PI,Math.PI/2);doorArc(2.425,2.625,.775,Math.PI/2,0);
+ doorArc(ENTRY_DOOR.left+ENTRY_DOOR.leftFrameWidth+ENTRY_DOOR.leafWidth,0,ENTRY_DOOR.leafWidth,Math.PI,Math.PI/2);doorArc(2.425,2.625,.775,Math.PI/2,0);
  buildEntranceDoor(arch,{wood:materials.wood,metal:materials.metal,wall:materials.wall,height,fullWalls:$('#walls').checked});
  const cutH=$('#walls').checked?2.12:.6;
  box(arch,.775,cutH,.035,2.8125,cutH/2,2.55,mat(REFERENCE_FINISH.panelColor,{map:panelGrain,roughness:.7,transparent:true,opacity:.2}));

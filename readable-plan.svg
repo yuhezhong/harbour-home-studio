@@ -6,13 +6,13 @@
 <path d="M110 80H298V176H476V502H110Z" fill="#f0f4ee"/>
 <rect x="304" y="176" width="172" height="108" class="blue"/><rect x="304" y="290" width="172" height="212" fill="#f4eee5"/>
 <path d="M110 502H281V637H110Z" fill="#e7f0ed"/><rect x="281" y="534" width="49" height="103" fill="url(#hatch)"/>
-<path class="wall" d="M110 80H162M238 80H310V176H476V502M110 80V502M304 176V290M304 352V502M310 290H315M375 290H476"/>
+<path class="wall" d="M110 80H142M218 80H310V176H476V502M110 80V502M304 176V290M304 352V502M310 290H315M375 290H476"/>
 <path d="M110 502H476" stroke="#7d9f9c" stroke-width="5"/>
 <path d="M110 508V637H281V508" fill="none" stroke="#7d9f9c" stroke-width="3"/>
 <path d="M281 534H330V637H281M206 508V637" fill="none" stroke="#91a59b" stroke-width="1.5" stroke-dasharray="5 4"/>
-<path class="door" d="M164 80A72 72 0 0 0 236 152V80M304 290H366A62 62 0 0 1 304 352"/>
-<path class="dim" d="M110 57H162M110 52V62M162 52V62"/><text x="136" y="40" class="small">门左侧 ≈0.650 m</text>
-<!-- Fixed kitchen run, schematic only; doorway spans estimated from the official vector plan; 700 is longitudinal, not leaf width. -->
+<path class="door" d="M146 80A56 56 0 0 0 202 136V80M304 290H366A62 62 0 0 1 304 352"/>
+<path class="dim" d="M110 57H142M110 52V62M142 52V62"/><text x="126" y="40" class="small">门套外侧 ≈0.400 m</text>
+<!-- Fixed kitchen run, schematic only; finished doorway uses provisional user/photo calibration; structural drawing endpoints are recorded separately. -->
 <rect x="250" y="80" width="48" height="204" rx="2" fill="#c7cdbd" stroke="#a7b3a0"/><rect x="238" y="80" width="10.4" height="8.4" fill="#b2bdab"/><rect x="248.4" y="80" width="49.6" height="63.84" fill="#b2bdab" stroke="#8c9d86"/><path d="M250 143.84H298" stroke="#a7b3a0"/><rect x="261" y="172" width="26" height="29" rx="2" fill="#e3e7df"/><rect x="260" y="241" width="28" height="29" fill="#9caba1"/>
 <text x="188" y="216" class="room">开放式厨房</text><text x="202" y="378" class="room">客 / 饭厅</text><text x="391" y="222" class="room">浴室</text><text x="391" y="249">2.150 × 1.350</text><text x="390" y="385" class="room">睡房</text><text x="390" y="414">2.150 × 2.650</text>
 <text x="157" y="563">露台</text><text x="157" y="586" class="small">1.195</text><text x="244" y="563" font-size="16">工作平台</text><text x="244" y="586" class="small">0.943</text>

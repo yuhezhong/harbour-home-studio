@@ -1,27 +1,29 @@
 import * as THREE from './vendor/three.module.js';
 import {ENTRY_CABINET} from './layout.js?v=16';
-// Geometry read from the official 3/F & 5/F–7/F drawing, keeping the first supplied orientation.
-// 700 is a longitudinal annotation, not the door-leaf width. Door spans below are graphical estimates.
-// Approximate drawing scale: 2775mm reference / 52.56 PDF points; left strip ≈12.3pt,
-// door leaf ≈16.9pt and outer opening ≈18.0pt -> ≈0.65m, 0.90m and 0.95m respectively.
-export const ENTRY_DOOR={left:.650,openingWidth:.950,leafWidth:.900,jamb:.025,height:2.12,frameHeight:2.20,estimatedOpening:true,estimatedLeafWidth:true,estimatedLeftOffset:true,rightReveal:0,source:'official-plan-geometry',sourceReference:'2775mm drawing reference; 700mm mark is longitudinal'};
-// The cabinet is unchanged; the finishing span follows the corrected outer jamb.
+// Finished entrance calibration: user estimates the complete visible timber frame at 0.95m,
+// and identifies the leaf as 0.70m. Photo ratios (not tape measurements) then give a
+// sofa-side wall-to-OUTER-casing strip of approximately 0.39–0.40m. Use 0.40m provisionally.
+// The official vector drawing instead suggests ~0.60m to a structural opening and ~0.66m
+// to a swing/leaf symbol. Those endpoints are not a confirmed finished-casing dimension.
+// Preserve original plan orientation and room/cabinet dimensions; do not present these as surveyed.
+export const ENTRY_DOOR={left:.400,openingWidth:.950,leafWidth:.700,jamb:.050,leftFrameWidth:.050,rightFrameWidth:.200,height:2.12,frameHeight:2.20,estimatedOpening:true,estimatedLeafWidth:true,estimatedLeftOffset:true,rightReveal:0,source:'provisional-user-frame-photo-calibration',sourceReference:'User visual estimate: complete timber frame 950mm, leaf700mm. Photo wall/frame ratios 103/246 and 51/124 imply 398mm and 391mm. Official vector structural/swing endpoints differ and do not certify finished casing dimensions.'};
+// Keep the existing kitchen return footprint unchanged; the entrance wall behind it closes the remaining span.
 const returnFront=ENTRY_CABINET.x-ENTRY_CABINET.depth/2-.02;
-export const ENTRY_SIDE_RETURN={x:(ENTRY_DOOR.left+ENTRY_DOOR.openingWidth+returnFront)/2,z:(ENTRY_CABINET.z-ENTRY_CABINET.width/2)/2,w:returnFront-ENTRY_DOOR.left-ENTRY_DOOR.openingWidth,d:ENTRY_CABINET.z-ENTRY_CABINET.width/2,angle:0,name:'入户门旁固定收口',estimated:true};
+export const ENTRY_SIDE_RETURN={x:(1.600+returnFront)/2,z:(ENTRY_CABINET.z-ENTRY_CABINET.width/2)/2,w:returnFront-1.600,d:ENTRY_CABINET.z-ENTRY_CABINET.width/2,angle:0,name:'入户门旁固定收口',estimated:true};
 // Fixed glazing is on the original plan's left; it appears on the viewer's right when looking from the entrance.
 export const BALCONY_WINDOW={left:.08,split:1.165,right:2.25,z:5.375,height:2.25};
 export const WINDOW_STEP={x:(.08+1.165)/2,z:5.375-.15/2,w:1.165-.08,d:.15,h:.20,angle:0,name:'窗下台阶（进深暂估15cm）',estimated:true};
 function box(g,w,h,d,x,y,z,m,name){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.name=name??'';o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o;}
 export function buildEntranceDoor(parent,{wood,metal,wall,height=2.7,fullWalls}){
  const s=ENTRY_DOOR,g=new THREE.Group();g.name='entry-door-assembly';
- const right=s.left+s.openingWidth,center=(s.left+right)/2,leafH=fullWalls?s.height:.60,jambH=fullWalls?s.frameHeight:.68;
- box(g,s.leafWidth,leafH,.04,center,leafH/2,-.024,wood,'entry-door-leaf');
- for(const x of[s.left+s.jamb/2,right-s.jamb/2])box(g,s.jamb,jambH,.065,x,jambH/2,-.027,wood,'entry-door-jamb');
+ const right=s.left+s.openingWidth,center=(s.left+right)/2,leafCenter=s.left+s.leftFrameWidth+s.leafWidth/2,leafH=fullWalls?s.height:.60,jambH=fullWalls?s.frameHeight:.68;
+ box(g,s.leafWidth,leafH,.04,leafCenter,leafH/2,-.024,wood,'entry-door-leaf');
+ for(const [x,width]of[[s.left+s.leftFrameWidth/2,s.leftFrameWidth],[right-s.rightFrameWidth/2,s.rightFrameWidth]])box(g,width,jambH,.065,x,jambH/2,-.027,wood,'entry-door-jamb');
  if(fullWalls){
   if(height>s.frameHeight)box(g,s.openingWidth,height-s.frameHeight,.15,center,(height+s.frameHeight)/2,-.075,wall,'entry-door-lintel');
   box(g,s.openingWidth,.08,.065,center,s.height+.04,-.027,wood,'entry-door-head');
   // The lock is on the left in the supplied entrance photograph; hinge is on the right.
-  const lockX=center-s.leafWidth/2+.085;
+  const lockX=leafCenter-s.leafWidth/2+.085;
   box(g,.045,.25,.022,lockX,1.03,.008,metal,'entry-lock');box(g,.105,.018,.030,lockX+.035,.96,.029,metal,'entry-handle');
  }
  // Visible wall/reveal between right jamb and the kitchen tall cabinet, not an extension of the door leaf.
